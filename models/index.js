@@ -1,4 +1,4 @@
-const { sequelize, testConnection } = require('../config/database');
+const { sequelize, testConnection, isDatabaseConfigured } = require('../config/database');
 const Role = require('./definitions/Role');
 const User = require('./definitions/User');
 const Room = require('./definitions/Room');
@@ -104,6 +104,7 @@ const seedRoles = async () => {
 module.exports = {
   sequelize,
   testConnection,
+  isDatabaseConfigured,
   Role,
   User,
   Room,
