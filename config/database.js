@@ -25,10 +25,22 @@ if (connectionString) {
     dialect: 'postgres',
     logging: false,
     pool: {
-      max: isProduction ? 5 : 10,
+      max: isProduction ? 3 : 10,
       min: 0,
       acquire: 30000,
       idle: 10000,
+      evict: 5000,
+    },
+    retry: {
+      max: 2,
+      match: [
+        /SequelizeConnectionError/,
+        /SequelizeConnectionTimedOutError/,
+        /Authentication timed out/,
+        /ECONNRESET/,
+        /ETIMEDOUT/,
+        /08P01/,
+      ],
     },
     dialectOptions: useSSL
       ? {
@@ -36,6 +48,7 @@ if (connectionString) {
             require: true,
             rejectUnauthorized: false,
           },
+          statement_timeout: 15000,
         }
       : {},
   });

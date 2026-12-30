@@ -73,23 +73,23 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="fixed top-4 left-0 w-full z-50 px-4 sm:px-6 flex justify-center pointer-events-none">
-    <nav class="pointer-events-auto bg-white/90 backdrop-blur-md shadow-[0_10px_32px_rgba(0,38,83,0.08)] border border-[#1A3C6E]/[0.08] rounded-full px-4 sm:px-6 h-[64px] flex items-center gap-4 max-w-7xl w-full justify-between nav-dropdown-area">
+  <div class="fixed top-4 inset-x-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none">
+    <nav class="pointer-events-auto bg-white/90 backdrop-blur-md shadow-[0_10px_32px_rgba(0,38,83,0.08)] border border-[#1A3C6E]/[0.08] rounded-full px-3 sm:px-5 h-[64px] flex items-center gap-2 sm:gap-4 max-w-6xl w-full justify-between overflow-visible nav-dropdown-area">
       <!-- Logo -->
-      <router-link to="/" class="flex items-center gap-2.5 shrink-0 group">
-        <div class="w-9 h-9 rounded-xl bg-[#1A3C6E] flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
-          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <router-link to="/" class="flex items-center gap-2 shrink-0 group">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1A3C6E] flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <path d="M16 5L4 11.5L16 18L26 12.58V20H28V11.5L16 5ZM8 17.67V22.67L16 27L24 22.67V17.67L16 22L8 17.67Z" fill="#ffffff"/>
           </svg>
         </div>
         <div class="flex flex-col leading-none">
-          <span class="text-lg font-extrabold tracking-tight text-[#1A3C6E]">CLASSINFY</span>
-          <span class="text-[9px] font-bold tracking-[0.18em] text-secondary/80 uppercase hidden sm:block">Admin Center</span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-[#1A3C6E]">CLASSINFY</span>
+          <span class="text-[8px] font-bold tracking-[0.16em] text-secondary/80 uppercase hidden lg:block">Admin Center</span>
         </div>
       </router-link>
 
       <!-- Desktop Nav Links -->
-      <div class="hidden md:flex items-center gap-1">
+      <div class="hidden md:flex items-center gap-0.5 lg:gap-1 min-w-0">
         <router-link
           v-for="link in navLinks"
           :key="link.path"
@@ -97,7 +97,7 @@ onUnmounted(() => {
           :class="route.path === link.path || (link.path === '/admin/permohonan' && route.path.startsWith('/admin/permohonan'))
             ? 'bg-[#1A3C6E] text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-primary'"
-          class="relative px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-1.5"
+          class="relative px-3 lg:px-4 py-2 rounded-full text-xs lg:text-sm font-bold transition-all duration-200 flex items-center gap-1 whitespace-nowrap"
         >
           <span>{{ link.name }}</span>
           <span

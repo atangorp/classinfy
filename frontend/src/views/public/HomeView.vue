@@ -244,36 +244,36 @@ onMounted(() => {
   <div class="min-h-screen bg-grid text-on-background font-body">
     <UserNavbar />
 
-    <main class="pt-28 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <main class="pt-24 sm:pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <!-- Hero Section -->
-      <section class="relative text-center max-w-4xl mx-auto pt-4 pb-12 sm:pb-14">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#1A3C6E]/10 shadow-xs text-[11px] font-bold tracking-[0.14em] uppercase text-secondary mb-6">
+      <section class="relative text-center max-w-4xl mx-auto pt-2 pb-8 sm:pb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#1A3C6E]/10 shadow-xs text-[11px] font-bold tracking-[0.14em] uppercase text-secondary mb-4">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           Kampus UNESA 5 Magetan · {{ semester }}
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-extrabold text-primary tracking-[-0.035em] leading-[1.05] mb-5">
+        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-primary tracking-[-0.035em] leading-[1.06] mb-4">
           Pantau &amp; Pinjam Ruang Kelas <span class="text-secondary">Tanpa Bentrok</span>
         </h1>
 
-        <p class="text-on-surface-variant text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        <p class="text-on-surface-variant text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
           Jadwal aktual 20 ruang kuliah &amp; laboratorium secara transparan, dilengkapi deteksi konflik otomatis dan prioritas kegiatan.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button
             @click="authStore.isAdmin ? router.push('/admin/dashboard') : goToPeminjaman()"
-            class="inline-flex items-center gap-2 bg-primary-container hover:bg-primary text-white px-7 py-3.5 rounded-full font-bold text-sm sm:text-base shadow-[0_12px_28px_rgba(26,60,110,0.22)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+            class="inline-flex items-center gap-2 bg-primary-container hover:bg-primary text-white px-6 py-3 rounded-full font-bold text-sm shadow-[0_12px_28px_rgba(26,60,110,0.22)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
           >
-            <span class="material-symbols-outlined text-[20px]">{{ authStore.isAdmin ? 'admin_panel_settings' : 'add_circle' }}</span>
+            <span class="material-symbols-outlined text-[19px]">{{ authStore.isAdmin ? 'admin_panel_settings' : 'add_circle' }}</span>
             <span>{{ authStore.isAdmin ? 'Buka Admin Panel' : 'Ajukan Peminjaman' }}</span>
           </button>
 
           <button
             @click="scrollToGrid"
-            class="inline-flex items-center gap-2 bg-white hover:bg-surface-container-low text-primary border border-[#1A3C6E]/15 px-6 py-3.5 rounded-full font-bold text-sm sm:text-base transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 bg-white hover:bg-surface-container-low text-primary border border-[#1A3C6E]/15 px-5 py-3 rounded-full font-bold text-sm transition-colors cursor-pointer"
           >
-            <span class="material-symbols-outlined text-[20px]">calendar_view_week</span>
+            <span class="material-symbols-outlined text-[19px]">calendar_view_week</span>
             <span>Lihat Jadwal</span>
           </button>
         </div>
